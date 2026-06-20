@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="UniTrack.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:UniTrack.View"
+       FlyoutBehavior="Flyout"
+       FlyoutBackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1A1A1A}">
+
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#3D3D9E" Padding="20" HeightRequest="120">
+            <StackLayout VerticalOptions="End">
+                <Label Text="UniTrack"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+                <Label Text="Assignment Tracker"
+                       FontSize="13"
+                       TextColor="#AAAADD" />
+            </StackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Home" Icon="appicon.svg">
+        <ShellContent Route="MainPage"
+                      ContentTemplate="{DataTemplate views:MainPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Add Assignment" Icon="appicon.svg">
+        <ShellContent Route="AddAssignment"
+                      ContentTemplate="{DataTemplate views:AddAssignmentPage}" />
+    </FlyoutItem>
+
+</Shell>

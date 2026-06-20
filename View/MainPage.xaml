@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UniTrack.View.MainPage"
+             xmlns:converters="clr-namespace:UniTrack.Converters"
+             Title="UniTrack"
+             BackgroundColor="#3D3D9E">
+
+    <ContentPage.Resources>
+        <converters:PriorityColorConverter x:Key="PriorityColorConverter" />
+        <converters:CompleteToggleTextConverter x:Key="CompleteToggleTextConverter" />
+        <converters:CompleteToggleColorConverter x:Key="CompleteToggleColorConverter" />
+
+        <Style x:Key="SectionHeaderStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#9999BB" />
+            <Setter Property="Margin" Value="20,16,20,4" />
+            <Setter Property="CharacterSpacing" Value="2" />
+        </Style>
+
+        <Style x:Key="AssignmentCardStyle" TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="#FFFFFF" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="Margin" Value="16,4" />
+            <Setter Property="HasShadow" Value="False" />
+            <Setter Property="BorderColor" Value="#EEEEF8" />
+        </Style>
+
+        <DataTemplate x:Key="AssignmentTemplate">
+            <Frame Style="{StaticResource AssignmentCardStyle}">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ViewAssignmentCommand}"
+                        CommandParameter="{Binding .}" />
+                </Frame.GestureRecognizers>
+                <Grid ColumnSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="4" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <BoxView Grid.Row="0" Grid.Column="0" Grid.RowSpan="2"
+                             Color="{Binding Priority, Converter={StaticResource PriorityColorConverter}}"
+                             WidthRequest="4"
+                             CornerRadius="2"
+                             VerticalOptions="Fill" />
+
+                    <StackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                        <Label Text="{Binding Title}"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="#1A1A2E" />
+                        <Label Text="{Binding Subject}"
+                               FontSize="12"
+                               TextColor="#7777AA" />
+                    </StackLayout>
+
+                    <Label Grid.Row="1" Grid.Column="1"
+                           FontSize="11"
+                           TextColor="#AAAACC"
+                           Margin="0,6,0,0">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Due  " />
+                                <Span Text="{Binding DueDate, StringFormat='{0:MMM d, yyyy}'}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                    <StackLayout Grid.Row="0" Grid.Column="2" Grid.RowSpan="2"
+                                 Orientation="Horizontal" Spacing="4"
+                                 VerticalOptions="Center">
+                        <Button Text="{Binding IsCompleted, Converter={StaticResource CompleteToggleTextConverter}}"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleCompleteCommand}"
+                                CommandParameter="{Binding .}"
+                                BackgroundColor="#3D3D9E"
+                                TextColor="White"
+                                FontSize="11"
+                                Padding="8,4"
+                                CornerRadius="8"
+                                HeightRequest="32" />
+                        <Button Text="🗑"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteAssignmentCommand}"
+                                CommandParameter="{Binding .}"
+                                BackgroundColor="Transparent"
+                                TextColor="#E05555"
+                                FontSize="15"
+                                Padding="2"
+                                HeightRequest="32" />
+                    </StackLayout>
+                </Grid>
+            </Frame>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackLayout Grid.Row="0"
+                     Padding="20,52,20,28"
+                     Spacing="4"
+                     BackgroundColor="#3D3D9E">
+            <Label Text="UniTrack"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#FFFFFF" />
+            <Label Text="{Binding WelcomeMessage}"
+                   FontSize="14"
+                   TextColor="#AAAADD" />
+        </StackLayout>
+
+        <Frame Grid.Row="1"
+               BackgroundColor="#F4F4FB"
+               CornerRadius="24"
+               Padding="0"
+               HasShadow="False"
+               BorderColor="Transparent">
+            <ScrollView>
+                <StackLayout Spacing="0" Padding="0,8,0,100">
+
+                    <Label Text="DUE SOON" Style="{StaticResource SectionHeaderStyle}" />
+                    <CollectionView ItemsSource="{Binding DueSoonAssignments}"
+                                    ItemTemplate="{StaticResource AssignmentTemplate}">
+                        <CollectionView.EmptyView>
+                            <Label Text="No assignments due soon"
+                                   Margin="20,4" FontSize="13"
+                                   TextColor="#AAAACC" />
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+
+                    <Label Text="UPCOMING" Style="{StaticResource SectionHeaderStyle}" />
+                    <CollectionView ItemsSource="{Binding UpcomingAssignments}"
+                                    ItemTemplate="{StaticResource AssignmentTemplate}">
+                        <CollectionView.EmptyView>
+                            <Label Text="No upcoming assignments"
+                                   Margin="20,4" FontSize="13"
+                                   TextColor="#AAAACC" />
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+
+                    <Label Text="COMPLETED" Style="{StaticResource SectionHeaderStyle}" />
+                    <CollectionView ItemsSource="{Binding CompletedAssignments}"
+                                    ItemTemplate="{StaticResource AssignmentTemplate}">
+                        <CollectionView.EmptyView>
+                            <Label Text="No completed assignments"
+                                   Margin="20,4" FontSize="13"
+                                   TextColor="#AAAACC" />
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+
+                </StackLayout>
+            </ScrollView>
+        </Frame>
+
+        <Button Grid.Row="1"
+                Text="+"
+                BackgroundColor="#3D3D9E"
+                TextColor="White"
+                FontSize="28"
+                WidthRequest="60"
+                HeightRequest="60"
+                CornerRadius="30"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,24,24"
+                Command="{Binding AddAssignmentCommand}" />
+    </Grid>
+</ContentPage>

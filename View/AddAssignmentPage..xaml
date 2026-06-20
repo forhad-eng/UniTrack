@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UniTrack.View.AddAssignmentPage"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             xmlns:converters="clr-namespace:UniTrack.Converters"
+             Title="New Assignment"
+             BackgroundColor="#3D3D9E">
+
+    <ContentPage.Resources>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+
+        <Style x:Key="FieldLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#9999BB" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="CharacterSpacing" Value="1" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackLayout Grid.Row="0"
+                     Padding="20,52,20,24"
+                     BackgroundColor="#3D3D9E">
+            <Label Text="New Assignment"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#FFFFFF" />
+            <Label Text="Fill in the details below"
+                   FontSize="13"
+                   TextColor="#AAAADD" />
+        </StackLayout>
+
+        <Frame Grid.Row="1"
+               BackgroundColor="#F4F4FB"
+               CornerRadius="24"
+               Padding="0"
+               HasShadow="False"
+               BorderColor="Transparent">
+            <ScrollView>
+                <StackLayout Padding="20,24" Spacing="16">
+
+                    <StackLayout Spacing="4">
+                        <Label Text="TITLE" Style="{StaticResource FieldLabelStyle}" />
+                        <Frame BackgroundColor="#FFFFFF" CornerRadius="10"
+                               Padding="12,0" HasShadow="False" BorderColor="#EEEEF8">
+                            <Entry Placeholder="Enter assignment title"
+                                   Text="{Binding Title}"
+                                   TextColor="#1A1A2E"
+                                   PlaceholderColor="#BBBBDD"
+                                   FontSize="15" />
+                        </Frame>
+                    </StackLayout>
+
+                    <StackLayout Spacing="4">
+                        <Label Text="SUBJECT / COURSE" Style="{StaticResource FieldLabelStyle}" />
+                        <Frame BackgroundColor="#FFFFFF" CornerRadius="10"
+                               Padding="12,0" HasShadow="False" BorderColor="#EEEEF8">
+                            <Entry Placeholder="Enter subject or course name"
+                                   Text="{Binding Subject}"
+                                   TextColor="#1A1A2E"
+                                   PlaceholderColor="#BBBBDD"
+                                   FontSize="15" />
+                        </Frame>
+                    </StackLayout>
+
+                    <StackLayout Spacing="4">
+                        <Label Text="DUE DATE" Style="{StaticResource FieldLabelStyle}" />
+                        <Frame BackgroundColor="#FFFFFF" CornerRadius="10"
+                               Padding="12,8" HasShadow="False" BorderColor="#EEEEF8">
+                            <DatePicker Date="{Binding DueDate}"
+                                        MinimumDate="{x:Static sys:DateTime.Today}"
+                                        TextColor="#1A1A2E"
+                                        FontSize="15" />
+                        </Frame>
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="PRIORITY LEVEL" Style="{StaticResource FieldLabelStyle}" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Frame Grid.Column="0" BackgroundColor="#FFFFFF" CornerRadius="10"
+                                   Padding="8" HasShadow="False" BorderColor="#EEEEF8">
+                                <RadioButton GroupName="Priority" Value="Low"
+                                             Content="Low" TextColor="#1A1A2E" />
+                            </Frame>
+                            <Frame Grid.Column="1" BackgroundColor="#FFFFFF" CornerRadius="10"
+                                   Padding="8" HasShadow="False" BorderColor="#EEEEF8">
+                                <RadioButton GroupName="Priority" Value="Medium"
+                                             Content="Medium" TextColor="#1A1A2E" />
+                            </Frame>
+                            <Frame Grid.Column="2" BackgroundColor="#FFFFFF" CornerRadius="10"
+                                   Padding="8" HasShadow="False" BorderColor="#EEEEF8">
+                                <RadioButton GroupName="Priority" Value="High"
+                                             Content="High" TextColor="#1A1A2E" />
+                            </Frame>
+                        </Grid>
+                    </StackLayout>
+
+                    <StackLayout Spacing="4">
+                        <Label Text="NOTES (OPTIONAL)" Style="{StaticResource FieldLabelStyle}" />
+                        <Frame BackgroundColor="#FFFFFF" CornerRadius="10"
+                               Padding="12,8" HasShadow="False" BorderColor="#EEEEF8">
+                            <Editor Placeholder="Add any additional notes..."
+                                    Text="{Binding Notes}"
+                                    HeightRequest="100"
+                                    TextColor="#1A1A2E"
+                                    PlaceholderColor="#BBBBDD"
+                                    FontSize="15" />
+                        </Frame>
+                    </StackLayout>
+
+                    <Grid ColumnSpacing="12" Margin="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0"
+                                Text="Cancel"
+                                BackgroundColor="#EEEEF8"
+                                TextColor="#3D3D9E"
+                                CornerRadius="12"
+                                FontAttributes="Bold"
+                                HeightRequest="48"
+                                Command="{Binding CancelCommand}" />
+
+                        <Button Grid.Column="1"
+                                Text="Save Assignment"
+                                BackgroundColor="#3D3D9E"
+                                TextColor="White"
+                                CornerRadius="12"
+                                FontAttributes="Bold"
+                                HeightRequest="48"
+                                Command="{Binding SaveCommand}"
+                                IsEnabled="{Binding IsSaving, Converter={StaticResource InverseBoolConverter}}" />
+                    </Grid>
+
+                    <ActivityIndicator IsRunning="{Binding IsSaving}"
+                                       IsVisible="{Binding IsSaving}"
+                                       Color="#3D3D9E" />
+                </StackLayout>
+            </ScrollView>
+        </Frame>
+    </Grid>
+</ContentPage>
